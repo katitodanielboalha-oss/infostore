@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>inforStore — Modern UI</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+<style>
+/* ---------------------- PALETA ----------------------- */
+:root {
+    --bg-dark: 
+    #3021a0;
+    --card-dark: #1a1128;
+    --card-light: #241536;
+    --primary: #27d07d;
+    --text-light: #e5e5e5;
+    --text-muted: #c8c8c8;
+    --gradient: linear-gradient(135deg, #3a1b78, #080113);
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: "Inter", sans-serif;
+}
+
+/* ---------------------- NAVBAR ----------------------- */
+.navbar {
+    background: var(--card-dark);
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(114, 11, 211, 0.05);
+}
+
+.nav-link {
+    color: #ccc !important;
+    font-weight: 500;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* ---------------------- HERO ----------------------- */
+.hero {
+    padding: 90px 20px;
+    text-align: left;
+    background: var(--gradient);
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    box-shadow: 0 10px 40px rgba(255, 255, 255, 0.5);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    max-width: 700px;
+}
+.hero span {
+    color: var(--primary);
+}
+.hero p {
+    max-width: 520px;
+    margin-top: 15px;
+    color: var(--text-muted);
+}
+
+.btn-main {
+    background: var(--primary);
+    border: none;
+    padding: 14px 32px;
+    color: #e8e6e6;
+    font-weight: 700;
+    border-radius: 8px;
+}
+.btn-outline-custom {
+    border: 2px solid var(--text-light);
+    padding: 14px 32px;
+    color: var(--text-light);
+    border-radius: 8px;
+    font-weight: 600;
+    background: transparent;
+}
+.btn-outline-custom:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* ---------------------- CARROSSEL ----------------------- */
+.carousel-modern {
+    margin-top: -40px;
+    background: var(--card-light);
+    padding: 10px;
+    border-radius: 20px;
+    max-width: 5000px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ---------------------- SOBRE ----------------------- */
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    border-left: 5px solid var(--primary);
+    padding-left: 12px;
+}
+
+.sobre-card {
+    background: var(--card-dark);
+    padding: 30px;
+    border-radius: 16px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* ---------------------- BENEFÍCIOS ----------------------- */
+.beneficio {
+    text-align: center;
+    padding: 20px;
+}
+.beneficio i {
+    font-size: 38px;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+/* ---------------------- SERVIÇOS ----------------------- */
+./* ===== CARD FUTURISTA ===== */
+.serv-card {
+    background: linear-gradient(180deg, #ffffff, #ffffff);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px #fffbfb;
+    transition: all 0.35s ease;
+    text-align: center;
+    position: relative;
+}
+
+.serv-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.05);
+    pointer-events: none;
+}
+
+.serv-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+
+/* ===== IMAGEM GRANDE ===== */
+.service-img {
+    width: 100%;
+    height: 220px;
+    position: relative;
+}
+
+.service-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.05),
+        rgba(0,0,0,0.45)
+    );
+}
+
+.service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px 24px 0 0;
+}
+
+/* ===== TEXTO ===== */
+.serv-card h5 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 18px 12px 6px;
+    color: #cdf6ff;
+
+}
+
+.serv-card p {
+    font-size: 14px;
+    color: #2797f9;
+    margin: 4px 15px;
+}
+
+/* ===== PREÇO ===== */
+.serv-card mark {
+    background: none;
+    color: #0ad056;
+    font-size: 22px;
+    font-weight: 800;
+        text-align: center;
+}
+
+/* ===== BOTÃO FUTURISTA ===== */
+.btn-main {
+    background: linear-gradient(135deg, #0d47a1, #1976d2);
+    color: #fff;
+    border-radius: 16px;
+    padding: 13px;
+    margin: 16px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    transition: 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-main:hover {
+    background: linear-gradient(135deg, #08306b, #0d47a1);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(25,118,210,0.6);
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+    .service-img {
+        height: 240px;
+    }
+}
+
+
+/* ---------------------- FOOTER ----------------------- */
+footer {
+    margin-top: 50px;
+    background: var(--card-dark);
+    padding: 25px 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+footer a {
+    color: var(--primary);
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+
+.bubble-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.bubble {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s;
+    background-color: #ccc; /* cor de fundo provisória */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #fff;
+    font-size: 14px;
+}
+
+/* Balão de fala */
+.bubble::after {
+    content: attr(data-text);
+    position: absolute;
+    bottom: 100%; /* acima da bolha */
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background-color: #F5F5F5;
+    color: #111827;
+    padding: 6px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Triângulo do balão */
+.bubble::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent transparent #05000c transparent;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Hover: mostra o balão e aumenta bolha */
+.bubble:hover::after,
+.bubble:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-6px);
+}
+
+.bubble:hover {
+    transform: scale(1.1);
+}
+
+.bubble img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+.comentarios-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 50px;
+}
+
+.bolha {
+  width: 160px;
+  background: #3c087d;
+  border-radius: 50%;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-size: 12px;
+}
+
+.bolha img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 6px;
+}
+
+.bolha strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.bolha p {
+  font-size: 11px;
+  color: #250e58;
+}
+
+
+
+
+
+
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <img src="InGSite/logo topo.png"> <a class="navbar-brand text-light fw-bold" href="#">infoStore</a>
+
+        <button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#navmenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="navmenu" class="collapse navbar-collapse justify-content-end">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#sobre">Sobre Nós</a></li>
+                <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero container-fluid">
+    <div class="container">
+        <h1>Sua Solução Completa em <span>Informática e Tecnologia</span></h1>
+        <p>Levamos inovação, desempenho e segurança para melhorar a vida digital de pessoas e empresas.</p>
+        <div class="mt-4 d-flex gap-3 flex-wrap">
+            <a href="#servicos" class="btn-main">Ver Nossos Serviços</a>
+            <a href="https://wa.me/244946923204" target="_blank" class="btn-outline-custom">Falar com Consultor</a>
+        </div>
+    </div>
+</section>
+
+<!-- CARROSSEL -->
+<div class="carousel-modern">
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="InGSite/Carrocel/csm_haushahn-digitale-leistungen-uebersicht-aufzugswaerter_807089681a.jpg.png" class="d-block w-100 rounded" alt="Slide 1">
+    </div>
+    <div class="carousel-item">
+      <img src="InGSite/Carrocel/AVAST.png" class="d-block w-100 rounded" alt="Slide 2">
+    </div>
+    <div class="carousel-item">
+      <img src="InGSite/Carrocel/BST.png" class="d-block w-100 rounded" alt="Slide 3">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+</div>
+
+<!-- SOBRE NÓS -->
+<section class="container mt-5" id="sobre">
+    <h2 class="section-title">Sobre O Desenvolvedor</h2>
+    <div class="row g-4 mt-1">
+        <div class="col-md-6">
+            <div class="sobre-card">
+                   Sou Eduardo Daniel Técnico de Imformática, formado pelo I.M.P-Huambo (Instituto Médio Politécnico) e Pre-univercitário no Instituto Ekuikui II no ramo Ciencia da Computação. Presto serviços e fui formado para garantir soluções corretas e completas em informática; manutenção, otimização, reparações e consultoria técnica profissional. 
+                <br>Também ofereço formação proficional em informática básica, Res des de Computadore, Programação Web, Design Gráfico etc. Minha missão é garantir eficiência, segurança e desempenho para utilizadores domésticos e empresariais.
+
+            </div>
+        </div>
+       <div class="col-md-6 text-center">
+    <img src="InGSite/Gemini_Generated_Image_7vzdo17vzdo17vzd.png"
+         class="img-fluid shadow"
+         style="
+            border-radius: 50%;
+            border: 4px solid #eaeaea;
+            max-width: 250px;
+         " />
+</div>
+
+
+    </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="container mt-5 text-center">
+    <div class="row g-4">
+        <div class="col-md-4 beneficio">
+            <i class="fa-solid fa-bolt"></i>
+            <h5 class="mt-2 fw-bold">Rapidez</h5>
+            <p>Atendimento rápido e eficiente.</p>
+        </div>
+        <div class="col-md-4 beneficio">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h5 class="mt-2 fw-bold">Confiança</h5>
+            <p>Transparência e segurança garantida.</p>
+        </div>
+        <div class="col-md-4 beneficio">
+            <i class="fa-solid fa-computer"></i>
+            <h5 class="mt-2 fw-bold">Especialização</h5>
+            <p>Técnicos qualificados e experientes.</p>
+        </div>
+    </div>
+</section>
+<br><br>
+    <h2 class="section-title">Serviços em Destaque</h2>
+
+    <div class="row g-4">
+
+        <!-- SERVIÇO 1 -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="serv-card w-100 d-flex flex-column">
+
+                <div class="service-img">
+                    <img src="InGSite/produtos/images.jpeg" alt="Instalação de Sistemas">
+                </div>
+
+                <h5>Instalação de Sistemas</h5>
+                <p>Instalação limpa, otimização e configuração</p>
+                <p><mark>10.000 Kzs</mark></p>
+
+                <a href="https://wa.me/244946923204?text=Quero+instalar+um+sistema"
+                   class="btn btn-main mt-auto"
+                   target="_blank">
+                   Solicitar
+                </a>
+            </div>
+        </div>
+
+        <!-- SERVIÇO 2 -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="serv-card w-100 d-flex flex-column">
+
+                <div class="service-img">
+                    <img src="InGSite/produtos/manutencao.webp"
+                         alt="Manutenção Interna">
+                </div>
+
+                <h5>Manutenção Interna</h5>
+                <p>Limpeza completa e melhora de desempenho</p>
+                <p><mark>2.000 Kzs</mark></p>
+
+                <a href="https://wa.me/244946923204?text=Quero+fazer+manutenção"
+                   class="btn btn-main mt-auto"
+                   target="_blank">
+                   Solicitar
+                </a>
+            </div>
+        </div>
+
+        <!-- SERVIÇO 3 -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="serv-card w-100 d-flex flex-column">
+
+                <div class="service-img">
+                    <img src="InGSite/produtos/programas básicos.png"
+                         alt="Instalação de Software">
+                </div>
+
+                <h5>Instalação de Softwares Essenciais</h5>
+                <p>Drivers, programas essenciais e configurações</p>
+                <p><mark>9.000 Kzs</mark></p>
+
+                <a href="https://wa.me/244946923204?text=Quero+instalar+software"
+                   class="btn btn-main mt-auto"
+                   target="_blank">
+                   Solicitar
+                </a>
+            </div>
+        </div>
+
+        <!-- SERVIÇO 4 -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="serv-card w-100 d-flex flex-column">
+
+                <div class="service-img">
+                    <img src="InGSite/produtos/recuperação .jpeg" alt="Recuperação de Dados">
+                </div>
+
+                <h5>Recuperação de Dados</h5>
+                <p>Restauração de informações e backups</p>
+                <p><mark>10.000 Kzs</mark></p>
+
+                <a href="https://wa.me/244946923204?text=Quero+recuperar+dados"
+                   class="btn btn-main mt-auto"
+                   target="_blank">
+                   Solicitar
+
+                   
+                </a>
+            </div>
+        </div>
+<!-- SERVIÇO 5 -->
+<div class="col-md-3 col-sm-6 d-flex">
+    <div class="serv-card w-100 d-flex flex-column">
+
+        <div class="service-img">
+            <img src="InGSite/produtos/LOgo pc informática.png" alt="Formatação de Computador">
+        </div>
+
+        <h5>Formatação de Computador</h5>
+        <p>Backup, formatação e restauração do sistema</p>
+        <p><mark>6.000 Kzs</mark></p>
+
+        <a href="https://wa.me/244946923204?text=Quero+formatar+meu+computador"
+           class="btn btn-main mt-auto"
+           target="_blank">
+           Solicitar
+        </a>
+    </div>
+</div>
+
+<!-- SERVIÇO 6 -->
+<div class="col-md-3 col-sm-6 d-flex">
+    <div class="serv-card w-100 d-flex flex-column">
+
+        <div class="service-img">
+            <img src="InGSite/produtos/cccc.jpg" alt="Upgrade de Hardware">
+        </div>
+
+        <h5>Upgrade de Hardware</h5>
+        <p>SSD, RAM, placa gráfica e desempenho máximo</p>
+        <p><mark>8.000 Kzs</mark></p>
+
+        <a href="https://wa.me/244946923204?text=Quero+fazer+upgrade+de+hardware"
+           class="btn btn-main mt-auto"
+           target="_blank">
+           Solicitar
+        </a>
+    </div>
+</div>
+
+<!-- SERVIÇO 7 -->
+<div class="col-md-3 col-sm-6 d-flex">
+    <div class="serv-card w-100 d-flex flex-column">
+
+        <div class="service-img">
+            <img src="InGSite/produtos/ANTIVIROS.webp" alt="Remoção de Vírus">
+        </div>
+
+        <h5>Remoção de Vírus</h5>
+        <p>Limpeza completa e proteção avançada</p>
+        <p><mark>5.000 Kzs</mark></p>
+
+        <a href="https://wa.me/244946923204?text=Quero+remover+vírus"
+           class="btn btn-main mt-auto"
+           target="_blank">
+           Solicitar
+        </a>
+    </div>
+</div>
+
+<!-- SERVIÇO 8 -->
+<div class="col-md-3 col-sm-6 d-flex">
+    <div class="serv-card w-100 d-flex flex-column">
+
+        <div class="service-img">
+            <img src="InGSite/produtos/resdes.webp" alt="Configuração de Rede">
+        </div>
+
+        <h5>Configuração de Rede</h5>
+        <p>Wi-Fi, roteadores e redes domésticas</p>
+        <p><mark>7.000 Kzs</mark></p>
+
+        <a href="https://wa.me/244946923204?text=Quero+configurar+minha+rede"
+           class="btn btn-main mt-auto"
+           target="_blank">
+           Solicitar
+        </a>
+    </div>
+</div>
+<br>
+<section class="container mt-5" id="produtos">
+    <h2 class="section-title ">Produtos Disponíveis</h2>
+
+    <div class="row g-4">
+<br>
+        <!-- PRODUTO 1 -->
+        <div class="col-md-3 col-sm-6 d-flex">
+       
+            <div class="serv-card w-100 d-flex flex-column">
+
+                <div class="service-img">
+                    <img src="InGSite/Serviços/Teclado Sem fio.webp" alt="Teclado Gamer RGB">
+                </div>
+
+                <h5>Teclado Gamer RGB</h5>
+                <p>Teclado completo, resistente e iluminado</p>
+                <p><mark>17.000 Kzs</mark></p>
+
+                <a href="https://wa.me/244946923204?text=Quero+comprar+um+Teclado+Gamer"
+                   class="btn btn-main mt-auto"
+                   target="_blank">
+                   Comprar
+                </a>
+            </div>
+        </div>
+
+        <!-- PRODUTO 2 -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="serv-card w-100 d-flex flex-column">
+
+                <div class="service-img">
+                    <img src="InGSite/Serviços/rato-sem-fios-1life-mw-beam-preto-1ifemwbeam.webp"
+                         alt="Rato Sem Fios">
+                </div>
+
+                <h5>Rato Sem Fios</h5>
+                <p>Precisão, conforto e mobilidade total</p>
+                <p><mark>10.000 Kzs</mark></p>
+
+                <a href="https://wa.me/244946923204?text=Quero+comprar+um+Rato+Sem+Fios"
+                   class="btn btn-main mt-auto"
+                   target="_blank">
+                   Comprar
+                </a>
+            </div>
+        </div>
+
+        <!-- PRODUTO 3 -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="serv-card w-100 d-flex flex-column">
+
+                <div class="service-img">
+                    <img src="InGSite/Serviços/Disco Rígido.jpg" alt="Disco Rígido 500GB">
+                </div>
+
+                <h5>Disco Rígido 500GB</h5>
+                <p>Armazenamento seguro e eficiente</p>
+                <p><mark>11.000 Kzs</mark></p>
+
+                <a href="https://wa.me/244946923204?text=Quero+comprar+um+Disco+Rígido+500GB"
+                   class="btn btn-main mt-auto"
+                   target="_blank">
+                   Comprar
+                </a>
+            </div>
+        </div>
+
+        <!-- PRODUTO 4 -->
+        <div class="col-md-3 col-sm-6 d-flex">
+            <div class="serv-card w-100 d-flex flex-column">
+
+                <div class="service-img">
+                    <img src="InGSite/Serviços/pendriver.jpg" alt="Pen Drive 64GB">
+                </div>
+
+                <h5>Pen Drive 64GB</h5>
+                <p>Armazenamento rápido e portátil</p>
+                <p><mark>8.000 Kzs</mark></p>
+
+                <a href="https://wa.me/244946923204?text=Quero+comprar+um+Pen+Drive+64GB"
+                   class="btn btn-main mt-auto"
+                   target="_blank">
+                   Comprar
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+    </div>
+
+
+<br> <br>
+<br> <br> <br>
+
+<!-- CONTATO -->
+ <section id="contato" class="container text-center mt-5 mb-5">
+    <h2 style="color: #0ad056;">Contatos</h2>
+    <p>Email: katitodanielboalha@gmail.com | Telefone: +244 946 923 204</p>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 inforStore • Todos os direitos reservados<br />
+    <a href="#">Privacidade</a> •
+    <a href="#">Termos</a> •
+    <a href="#">Contatos</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
